@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DJPM.App.Pages.DashboardPage"
+             xmlns:vm="clr-namespace:DJPM.App.ViewModels"
+             xmlns:models="clr-namespace:DJPM.Core.Models;assembly=DJPM.Core"
+             x:DataType="vm:DashboardViewModel"
+             Title="Dashboard">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Refresh" Command="{Binding LoadCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="16" RowDefinitions="Auto,*">
+        <Label Text="Setlists" Style="{StaticResource Headline}" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding SetLists}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="0,8" HasShadow="True" CornerRadius="8"
+                           x:DataType="models:SetList">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" Style="{StaticResource SubHeadline}" />
+                            <Label Text="{Binding TotalDuration}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
+
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DJPM.App.Pages.ImportPage"
+             xmlns:vm="clr-namespace:DJPM.App.ViewModels"
+             xmlns:svc="clr-namespace:DJPM.Core.Services.Abstractions;assembly=DJPM.Core"
+             x:DataType="vm:ImportViewModel"
+             Title="Import">
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Button Text="Scan Drives" Command="{Binding ScanDrivesCommand}" />
+        <CollectionView ItemsSource="{Binding Drives}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="svc:RemovableDrive">
+                    <HorizontalStackLayout Spacing="8" Padding="8">
+                        <Label Text="{Binding Name}" />
+                        <Label Text="{Binding RootPath}" FontSize="12" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+
+

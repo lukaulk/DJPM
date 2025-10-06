@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="DJPM.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:DJPM.App.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Title="DJPM.App">
+
+    <TabBar>
+        <ShellContent Title="Dashboard" Route="DashboardPage" ContentTemplate="{DataTemplate pages:DashboardPage}" />
+        <ShellContent Title="Editor" Route="EditorPage" ContentTemplate="{DataTemplate pages:EditorPage}" />
+        <ShellContent Title="Import" Route="ImportPage" ContentTemplate="{DataTemplate pages:ImportPage}" />
+        <ShellContent Title="Settings" Route="SettingsPage" ContentTemplate="{DataTemplate pages:SettingsPage}" />
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DJPM.App.Pages.EditorPage"
+             xmlns:vm="clr-namespace:DJPM.App.ViewModels"
+             xmlns:models="clr-namespace:DJPM.Core.Models;assembly=DJPM.Core"
+             x:DataType="vm:EditorViewModel"
+             Title="Editor">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" ColumnDefinitions="*,2*">
+        <VerticalStackLayout Grid.ColumnSpan="2" Spacing="8">
+            <Entry Placeholder="Nome" Text="{Binding Current.Name}" />
+            <Editor Placeholder="Descrição" Text="{Binding Current.Description}" HeightRequest="80" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{Binding Tracks}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TrackEntry">
+                    <Grid ColumnDefinitions="*,Auto" Padding="8">
+                        <Label Text="{Binding Display}" />
+                        <Button Grid.Column="1" Text="Remover" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EditorViewModel}}, Path=RemoveTrackCommand}" CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Grid.ColumnSpan="2" Text="Guardar" Command="{Binding SaveCommand}" />
+    </Grid>
+</ContentPage>
+
+
